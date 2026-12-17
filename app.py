@@ -165,6 +165,8 @@ def orders():
             """, (order["id"],)).fetchall()
     return render_template("orders.html", orders=orders, details=details)
 
+# Initialize database when the app starts
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
